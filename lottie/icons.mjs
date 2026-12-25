@@ -1,8 +1,9 @@
 // Click icons, each a small story with the same beat:
 // squash (0-10), change (10-30), the colour floods the tile, then a settle by 60. Frames 60-100 bring it back.
-import { C, E, k, el, rc, pt, P, g, layer, comp, cheeks } from './lib.mjs';
+import { C, E, k, el, rc, pt, P, g, layer, pre, comp, cheeks } from './lib.mjs';
 const SW = 13, X = 100, Y = 90, ON = 60;
-const icon = (nm, layers) => comp(nm, 100, layers, { w: 200, h: 200 });
+// The first layer is the flood and fills everything; the drawing sits inside it at 80%.
+const icon = (nm, [bg, ...art]) => comp(nm, 100, [bg, pre('art', comp(`${nm}-art`, 100, art, { w: 200, h: 200 }), { pivot: [100, 100], p: [0, 8], s: 80 })], { w: 200, h: 200 });
 const ab = (a, b, { t = 0, d = 20, e = E.back, rt = 0, rd = 18, re = E.inOut } = {}) =>
   k(...(t > 0 ? [[0, a, E.hold]] : []), [t, a, e], [t + d, b, E.hold], [ON + rt, b, re], [ON + rt + rd, a, E.hold], [100, a]);
 const flood = (c, x = X, y = Y, t = 12) => layer('flood', [P(el(x, y, 460), { fill: c, pivot: [x, y], s: ab(0, 100, { t, d: 24, e: E.out, rt: 4, rd: 22, re: E.inOut }) })]);
@@ -64,13 +65,16 @@ const tray = 'M50 100 C50 124 50 138 66 138 C86 138 114 138 134 138 C150 138 150
 export const iDownload = icon('i-download', [
   flood(C.tomato, X, 130, 18),
   layer('splash', [[-58, -34], [-34, -62], [34, -62], [58, -34]].map(([dx, dy], i) => throwOut(el(X, 122, 13), X, 122, dx, dy, 19, { fill: i % 2 ? C.butter : C.white }))),
-  layer('arrow', [P(pt('M100 38 V96'), { stroke: C.ink, sw: SW }), P(pt('M78 78 L100 100 L122 78'), { stroke: C.ink, sw: SW })],
-    { pivot: [X, 108], p: k([0, [0, 0], E.soft], [10, [0, -20], E.fall], [20, [0, 26], E.hold], [ON + 8, [0, 26], E.back], [ON + 30, [0, 0], E.hold], [100, [0, 0]]), s: k([0, [100, 100], E.soft], [10, [90, 112], E.fall], [18, [84, 120], E.out], [24, [0, 0], E.hold], [ON + 8, [0, 0], E.back], [ON + 28, [100, 100]]) }),
-  layer('face', [
+  layer('tray', [
     P(pt(k([0, tray, E.hold], [18, tray, E.out], [24, bowl, E.soft], [36, grin, E.hold], [ON, grin, E.inOut], [80, tray, E.hold], [100, tray])), { stroke: C.ink, sw: SW }),
-    popEye(74, 74, 26, C.ink, 20), popEye(126, 74, 29, C.ink, 20),
     g([cheeks(X, 100, 124, C.brick, 20)], { pivot: [X, 100], s: ab(0, 100, { t: 30, d: 14, rd: 8 }) }),
   ], { p: k([18, [0, 0], E.out], [24, [0, 8], E.soft], [36, [0, -4], E.soft], [48, [0, 0]]) }),
+  layer('arrow', [
+    P(pt(k([0, 'M100 38 L100 96', E.soft], [10, 'M100 16 L100 78', E.fall], [20, 'M100 74 L100 126', E.out], [27, 'M100 135 L100 136', E.hold], [ON, 'M100 135 L100 136', E.inOut], [84, 'M100 38 L100 96', E.hold], [100, 'M100 38 L100 96'])), { stroke: C.ink, sw: k([20, SW, E.out], [27, 5, E.hold], [ON, 5, E.inOut], [84, SW]) }),
+    ...[-1, 1].map((d) => { const v = (y) => `M${X + 22 * d} ${78 + y} L${X} ${100 + y}`, eye = `M${X + 26 * d} 68 L${X + 26 * d} 78`;
+      return P(pt(k([0, v(0), E.soft], [10, v(-20), E.fall], [20, v(26), E.out], [30, `M${X + 34 * d} 52 L${X + 26 * d} 66`, E.soft], [40, eye, E.hold], [ON, eye, E.inOut], [84, v(0), E.hold], [100, v(0)])), { stroke: C.ink, sw: k([20, SW, E.out], [34, 18, E.hold], [ON, 18, E.inOut], [84, SW]) }); }),
+    ...[-1, 1].map((d) => P(el(X + 26 * d + 3, 68, 7), { fill: C.white, pivot: [X + 26 * d + 3, 68], s: ab(0, 100, { t: 36, d: 12, rd: 5, re: E.in }) })),
+  ]),
 ]);
 
 // Day rolls into night.
@@ -96,8 +100,10 @@ export const iAdd = icon('i-add', [
   layer('confetti', Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2 + 0.2, d = 78 + (i % 3) * 9; return throwOut(i % 3 ? rc(X, Y, 8, 15, 2) : el(X, Y, 11), X, Y, Math.cos(a) * d, Math.sin(a) * d, 16, { fill: [C.butter, C.pink, C.white, C.tomato][i % 4] }, 220 - i * 40); })),
   layer('coin', [
     P(el(X, Y, 104), { fill: ab('#E3DDF8', C.white, { t: 8, d: 10, e: E.out }) }),
-    g([P(pt(`M${X} 66 V114`), { stroke: C.ink, sw: SW }), P(pt(`M76 ${Y} H124`), { stroke: C.ink, sw: SW })], { pivot: [X, Y], r: ab(0, 270, { t: 0, d: 20, e: E.wind, rt: 8, rd: 24, re: E.out }), s: ab(100, 0, { t: 10, d: 9, e: E.in, rt: 10, rd: 20, re: E.back }) }),
-    P(pt('M74 92 L93 111 L128 73'), { stroke: C.green, sw: 16, trim: [0, ab(0, 100, { t: 20, d: 16, e: E.out, rd: 10, re: E.in })], o: k([0, 0, E.hold], [20, 100, E.hold], [70, 0]) }),
+    g([
+      P(pt(ab('M100 66 L100 114', 'M128 73 L93 111', { t: 6, d: 26, e: E.inOut, rd: 24 })), { stroke: ab(C.ink, C.green, { t: 8, d: 16, e: E.soft }), sw: ab(SW, 16, { d: 24, e: E.soft }) }),
+      P(pt(ab('M124 90 L76 90', 'M93 111 L74 92', { t: 6, d: 26, e: E.inOut, rd: 24 })), { stroke: ab(C.ink, C.green, { t: 8, d: 16, e: E.soft }), sw: ab(SW, 16, { d: 24, e: E.soft }) }),
+    ], { pivot: [X, Y], r: ab(0, 360, { d: 36, e: [0.5, -0.25, 0.3, 1.2], rd: 30 }) }),
   ], { pivot: [X, Y], s: k([0, [100, 100], E.out], [14, [66, 66], E.back], [36, [106, 106], E.soft], [48, [100, 100], E.hold], [ON, [100, 100], E.out], [70, [76, 76], E.back], [92, [100, 100]]) }),
 ]);
 
