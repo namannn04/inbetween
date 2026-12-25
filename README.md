@@ -7,7 +7,7 @@ A motion portfolio by Naman Dadhich: animated illustrations for websites and ema
 - **Motion**: six letters, each an animated character that reacts to the pointer
 - **Illustrations**: twelve Lottie animations. Open one to scrub, slow down, recolour and download it
 - **Icons**: eight icons that each change the whole room: a working menu, a heartbeat, an equaliser, a bookmark on the timeline, files that pour in, night, new friends, sleep. Check them with `node scripts/check-icons.mjs`
-- **Email**: an envelope that opens on scroll, with three animated GIF headers inside
+- **Email**: an envelope with a face opens, each header spreads into a whole room (`src/world.ts`), then the mail folds into a paper plane
 - **Scroll story**: a delivery ride from dawn to night, drawn live on canvas
 - **Easing**: a curve editor with three objects that follow it
 - **Films**: eight logo stings made with Remotion

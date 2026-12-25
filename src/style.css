@@ -66,7 +66,7 @@ h1 { font-size: clamp(1.7rem, 3.3vw, 3.2rem); max-width: 17em; font-stretch: 100
 
 /* email */
 .tall .stick { position: sticky; top: 0; height: 100svh; overflow: clip; }
-#email { height: 320vh; background: var(--cobalt); color: #fff; }
+#email { height: 760vh; background: var(--cobalt); color: #fff; }
 #email .stick { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; align-items: center; padding: 0 var(--pad) var(--bar); }
 .email-copy { display: grid; gap: 24px; position: relative; z-index: 6; } .email-copy h2 { font-size: clamp(2.2rem, 5vw, 5rem); }
 .tabs, .presets, .speeds { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -75,14 +75,19 @@ h1 { font-size: clamp(1.7rem, 3.3vw, 3.2rem); max-width: 17em; font-stretch: 100
 .tabs button[aria-pressed=true] { background: #fff; color: var(--ink); box-shadow: none; }
 .weight { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--butter); }
 .post { display: grid; place-items: center; }
-.env { position: relative; width: min(100%, 520px, 74svh); aspect-ratio: 560 / 350; perspective: 1400px; }
+.env { position: relative; width: min(100%, 560px, 74svh); aspect-ratio: 560 / 350; perspective: 1400px; }
 .env > * { position: absolute; } .env svg { width: 100%; height: 100%; display: block; }
 .env-back { inset: 3px; background: var(--ink); border-radius: 22px; z-index: 0; }
 /* 4px of air around the artwork keeps rotated edges smooth */
-.env-front { inset: -4px; z-index: 3; } .env-flap { inset: -4px -4px auto; height: calc(66% + 8px); transform-origin: 50% 4px; z-index: 5; } .env-flap path { fill: #FF7257; } .env-flap.open path { fill: #0F0A22; }
+.env-front { inset: -4px; z-index: 3; } .env-flap { inset: -4px -4px auto; height: calc(66% + 8px); transform-origin: 50% 4px; z-index: 5; } .env-flap > svg > path { fill: #FF7257; } .env-flap.open > svg > path { fill: #0F0A22; } .env-flap.open .seal { display: none; }
 .mail { left: 4%; right: 4%; top: 12px; z-index: 2; background: #fff; color: var(--ink); border-radius: 18px; overflow: hidden; padding-bottom: 28px; text-align: center; backface-visibility: hidden; }
-.mail img { width: 100%; height: auto; display: block; } .mail h3 { font-size: clamp(1.25rem, 2.1vw, 1.8rem); margin: 24px 20px 10px; } .mail p { font-size: .98rem; margin: 0 auto 20px; padding: 0 24px; max-width: 40ch; }
+.mail { padding-top: 10px; } .mail::after { content: ''; position: absolute; inset: 0; background: #fff; opacity: var(--fold, 0); }
+.shot { position: relative; margin: 0 10px; aspect-ratio: 1200 / 640; border-radius: 13px; overflow: hidden; } .shot > div { position: absolute; inset: 0; } .mail h3 { font-size: clamp(1.25rem, 2.1vw, 1.8rem); margin: 24px 20px 10px; } .mail p { font-size: .98rem; margin: 0 auto 20px; padding: 0 24px; max-width: 40ch; }
 .mail-btn { display: inline-block; color: #fff; font-weight: 650; padding: 13px 24px; border-radius: 12px; }
+
+#email .stick > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } #email .air { z-index: 9; } .post { position: relative; z-index: 2; }
+.weight a { color: inherit; text-underline-offset: 4px; margin-right: 10px; }
+.email-copy { padding: 34px 38px; margin-left: -38px; border-radius: 38px; justify-self: start; transition: background .5s, color .4s; } .lit .email-copy { background: #fff; color: var(--ink); } .lit .weight { color: inherit; } .lit .tabs button[aria-pressed=true] { background: var(--ink); color: #fff; }
 
 /* ride */
 #ride { height: 780vh; background: var(--butter); } #ride canvas { width: 100%; height: 100%; display: block; }
@@ -145,7 +150,7 @@ h1 { font-size: clamp(1.7rem, 3.3vw, 3.2rem); max-width: 17em; font-stretch: 100
   .word { grid-template-columns: repeat(3, 1fr); gap: 7vw 3vw; width: min(100%, calc((100svh - 400px) * 1.05)); }
   .hero-foot { flex-direction: column; align-items: flex-start; } .hero-cta { justify-content: flex-start; }
   .head, .bench, .cinema, #icons { grid-template-columns: minmax(0, 1fr); } .grid { grid-template-columns: repeat(2, 1fr); } .tile { border-radius: 24px; } .tile .name { left: 14px; bottom: 12px; } .tile.wide { aspect-ratio: 1.9; } .icon-row { grid-template-columns: repeat(2, 1fr); } .drawer { min-height: calc(100% + 24px); left: -8px; right: -8px; grid-template-columns: 1fr 1fr; padding: 18px 22px; }
-  #email .stick { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding-top: 34px; gap: 10px; } .email-copy { gap: 12px; } .email-copy p:not(.weight) { font-size: .98rem; } .tabs button { padding: 0 13px; font-size: .95rem; } .env { width: min(88%, 44svh); } .mail { padding-bottom: 18px; } .mail p { font-size: .88rem; margin-bottom: 12px; } .mail h3 { margin-top: 14px; }
+  #email .stick { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding-top: 14px; gap: 10px; } .email-copy { gap: 10px; margin: 0 -8px; padding: 16px 18px; border-radius: 26px; } .email-copy p:not(.weight) { font-size: .98rem; } .tabs button { padding: 0 13px; font-size: .95rem; } .env { width: min(88%, 44svh); } .mail { padding-bottom: 18px; } .mail p { font-size: .88rem; margin-bottom: 12px; } .mail h3 { margin-top: 14px; }
   .clips span { display: none; } .bar-time { width: 50px; } .screen { position: static; } .lanes canvas { min-height: 270px; height: 270px; }
   .inspector[open] { grid-template-columns: minmax(0, 1fr); } .ins-stage { min-height: 0; height: 36svh; } .ins-stage svg { max-height: 33svh; } .ins-side { padding: 24px 20px; gap: 14px; }
 }

@@ -31,6 +31,7 @@ timeline(lenis);
 
 // Grabbing the scrollbar takes over from any glide still running.
 addEventListener('pointerdown', (e) => { if (e.clientX >= document.documentElement.clientWidth) lenis?.scrollTo(scrollY, { immediate: true, force: true }); });
+document.addEventListener('goto', (e) => lenis?.scrollTo((e as CustomEvent<number>).detail, { duration: 1.3 }));
 document.addEventListener('lock', () => lenis?.stop());
 document.addEventListener('unlock', () => lenis?.start());
 const loop = (t: number) => { lenis?.raf(t); frame(t); requestAnimationFrame(loop); };
