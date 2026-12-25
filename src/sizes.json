@@ -1,0 +1,117 @@
+{
+ "alert": {
+  "kb": 14.5,
+  "gz": 1.6,
+  "frames": 160
+ },
+ "bag": {
+  "kb": 16.2,
+  "gz": 1.6,
+  "frames": 200
+ },
+ "delivery": {
+  "kb": 41.2,
+  "gz": 2.2,
+  "frames": 120
+ },
+ "grow": {
+  "kb": 18.8,
+  "gz": 1.6,
+  "frames": 260
+ },
+ "hello": {
+  "kb": 15.7,
+  "gz": 1.4,
+  "frames": 144
+ },
+ "launch": {
+  "kb": 57.8,
+  "gz": 3.4,
+  "frames": 120
+ },
+ "loader": {
+  "kb": 13.1,
+  "gz": 1.2,
+  "frames": 144
+ },
+ "lost": {
+  "kb": 20.1,
+  "gz": 1.8,
+  "frames": 240
+ },
+ "savings": {
+  "kb": 16.9,
+  "gz": 1.8,
+  "frames": 150
+ },
+ "secure": {
+  "kb": 13.2,
+  "gz": 1.5,
+  "frames": 200
+ },
+ "sent": {
+  "kb": 11.7,
+  "gz": 1.4,
+  "frames": 180
+ },
+ "success": {
+  "kb": 23,
+  "gz": 2.3,
+  "frames": 170
+ },
+ "i-add": {
+  "kb": 3.8,
+  "gz": 0.7,
+  "frames": 60
+ },
+ "i-download": {
+  "kb": 2.5,
+  "gz": 0.5,
+  "frames": 60
+ },
+ "i-eye": {
+  "kb": 4.2,
+  "gz": 0.6,
+  "frames": 60
+ },
+ "i-heart": {
+  "kb": 8.1,
+  "gz": 0.9,
+  "frames": 60
+ },
+ "i-menu": {
+  "kb": 2.6,
+  "gz": 0.5,
+  "frames": 60
+ },
+ "i-play": {
+  "kb": 3.3,
+  "gz": 0.5,
+  "frames": 60
+ },
+ "i-save": {
+  "kb": 2,
+  "gz": 0.5,
+  "frames": 60
+ },
+ "i-toggle": {
+  "kb": 2.2,
+  "gz": 0.5,
+  "frames": 60
+ },
+ "email-reset": {
+  "kb": 84.5,
+  "gz": 3.7,
+  "frames": 200
+ },
+ "email-shipping": {
+  "kb": 54.9,
+  "gz": 2.8,
+  "frames": 120
+ },
+ "email-welcome": {
+  "kb": 34.6,
+  "gz": 2.7,
+  "frames": 144
+ }
+}
