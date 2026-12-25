@@ -57,8 +57,9 @@ export const success = (() => {
       P(pt(badge.join(' ') + ' Z'), { fill: C.green, pivot: [200, 200], r: k([0, -110, E.out], [60, 0, E.lin], [170, 24]) }),
       P(el(200, 200, 150), { fill: C.forest }),
     ])], { pivot: [200, 200], s: k([0, 0, E.back], [26, 100, E.hold], [150, 100, E.wind], [166, 0]) }),
-    layer('check', [P(pt('M160 203 L189 232 L244 172'), { stroke: C.white, sw: 23, trim: [0, k([20, 0, E.inOut], [42, 100])] })],
+    layer('check', [P(pt('M160 222 L190 248 L242 206'), { stroke: C.white, sw: 23, trim: [0, k([20, 0, E.inOut], [42, 100])] })],
       { pivot: [200, 200], ip: 20, s: k([38, 100, E.out], [46, 118, E.soft], [62, 100, E.hold], [150, 100, E.wind], [166, 0]) }),
+    layer('eyes', [eyes(196, 168, 58, 24, { blinks: [84, 96, 138], color: C.white, shine: false })], { pivot: [196, 180], ip: 34, s: k([34, 0, E.back], [54, 100, E.hold], [150, 100, E.wind], [166, 0]) }),
   ]);
 })();
 
@@ -113,6 +114,7 @@ export const sent = (() => {
     layer('shadow', [shadow(200, 306, 200, k([0, 100, E.hold], [104, 100, E.in], [126, 0, E.hold], [139, 20, E.fall], [160, 100, E.hold], [180, 100]))]),
     layer('speed-lines', lines, { ip: 108, op: 152 }),
     layer('envelope', [g([
+      ...[-1, 1].map((d) => g([P(pt('M0 6 C10 -40 52 -56 92 -44 C80 -28 78 -18 64 -12 C54 6 28 18 0 6 Z'), { fill: C.white }), P(pt('M14 2 C34 0 48 -10 58 -22'), { stroke: C.lilac, sw: 6 })], { p: [200 + d * 92, 196], s: k([0, [0, 0], E.hold], [76, [0, 0], E.back], [94, [d * 100, 100], E.hold], [139, [0, 0], E.hold], [180, [0, 0]]), r: k([84, 0, E.soft], [92, d * -26, E.soft], [99, d * 22, E.soft], [106, d * -26, E.soft], [113, d * 26, E.soft], [120, d * -30, E.soft], [127, d * 26, E.soft], [134, d * -26]) })),
       back,
       g([tri(C.navy)], { pivot: [200, 150], s: k([0, [100, -100], E.hold], [50, [100, -100], E.in], [58, [100, 0], E.hold], [138, [100, 0], E.hold], [139, [100, -100], E.hold], [180, [100, -100]]) }),
       g([letter], { o: k([0, 100, E.hold], [139, 0, E.hold], [180, 0]) }),

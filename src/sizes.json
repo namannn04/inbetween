@@ -60,16 +60,88 @@
   "v": "92807d8d"
  },
  "sent": {
-  "kb": 11.7,
-  "gz": 1.4,
+  "kb": 14.9,
+  "gz": 1.6,
   "frames": 180,
-  "v": "4050914e"
+  "v": "a752bc34"
  },
  "success": {
-  "kb": 23,
-  "gz": 2.3,
+  "kb": 25.9,
+  "gz": 2.4,
   "frames": 170,
-  "v": "f3df032a"
+  "v": "4d9ca2b8"
+ },
+ "food": {
+  "kb": 21.6,
+  "gz": 2.1,
+  "frames": 230,
+  "v": "8152a090"
+ },
+ "photo": {
+  "kb": 21.4,
+  "gz": 1.9,
+  "frames": 230,
+  "v": "64ffa9bb"
+ },
+ "empty": {
+  "kb": 17.7,
+  "gz": 1.8,
+  "frames": 260,
+  "v": "236aee32"
+ },
+ "report": {
+  "kb": 30,
+  "gz": 2.3,
+  "frames": 230,
+  "v": "5f15ce54"
+ },
+ "chat": {
+  "kb": 18.3,
+  "gz": 1.8,
+  "frames": 260,
+  "v": "51593bfc"
+ },
+ "break": {
+  "kb": 15.6,
+  "gz": 1.6,
+  "frames": 200,
+  "v": "6fc7299b"
+ },
+ "scene-explore": {
+  "kb": 108.7,
+  "gz": 6.2,
+  "frames": 240,
+  "v": "007a8196"
+ },
+ "gift": {
+  "kb": 42.9,
+  "gz": 3.6,
+  "frames": 220,
+  "v": "36f14ea3"
+ },
+ "scene-work": {
+  "kb": 67.4,
+  "gz": 5.1,
+  "frames": 240,
+  "v": "5c21c4e0"
+ },
+ "scene-offline": {
+  "kb": 172.5,
+  "gz": 11.7,
+  "frames": 240,
+  "v": "6dba3e6d"
+ },
+ "assistant": {
+  "kb": 26.7,
+  "gz": 2.3,
+  "frames": 240,
+  "v": "19c5990c"
+ },
+ "scene-summit": {
+  "kb": 126.8,
+  "gz": 6.6,
+  "frames": 288,
+  "v": "fcca3bf0"
  },
  "i-add": {
   "kb": 15.1,

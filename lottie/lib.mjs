@@ -110,7 +110,8 @@ export function P(geo, { fill, stroke, sw = 8, cap = 2, trim, ...t } = {}) {
   return { ty: 'gr', it: [...it, { ty: 'tr', ...tr(t), sk: { a: 0, k: 0 }, sa: { a: 0, k: 0 } }] };
 }
 
-export const layer = (nm, items, { mask, ip = 0, op, ...t } = {}) => ({ nm, items, mask, ip, op, t });
+// `still` keeps the mask in place while the drawing moves behind it.
+export const layer = (nm, items, { mask, ip = 0, op, still, ...t } = {}) => ({ nm, items: still ? [g(items, t)] : items, mask, ip, op, t: still ? {} : t });
 export const pre = (nm, comp, { ip = 0, op, st = 0, ...t } = {}) => ({ nm, comp, ip, op, st, t });
 
 const emit = (layers, op, assets) => layers.map((l, i) => {

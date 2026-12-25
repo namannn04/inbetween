@@ -7,7 +7,7 @@ import { existsSync } from 'node:fs';
 const out = new URL('../public/lottie/', import.meta.url);
 mkdirSync(out, { recursive: true });
 const all = { ...scenes };
-for (const f of ['icons', 'emails']) if (existsSync(new URL(`./${f}.mjs`, import.meta.url))) Object.assign(all, await import(`./${f}.mjs`));
+for (const f of ['more', 'icons', 'emails']) if (existsSync(new URL(`./${f}.mjs`, import.meta.url))) Object.assign(all, await import(`./${f}.mjs`));
 const sizes = {};
 for (const c of Object.values(all)) {
   const s = JSON.stringify(c.json);
