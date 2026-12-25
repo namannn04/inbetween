@@ -9,7 +9,7 @@ export const asset = (p: string) => import.meta.env.BASE_URL + p;
 
 export const C = {
   ink: '#1C1433', white: '#FFFFFF', pink: '#FFB3DA', tomato: '#FF4D2E', cobalt: '#2B4CFF', butter: '#FFC933',
-  green: '#00A878', lilac: '#C7B6FF', sky: '#A6DBFF', rose: '#F47FB9', brick: '#D63518', navy: '#1B32B8',
+  green: '#00A878', lilac: '#C7B6FF', sky: '#A6DBFF', rose: '#F47FB9', gold: '#F0A400', brick: '#D63518', navy: '#1B32B8',
 };
 
 export const mouse = { x: innerWidth / 2, y: innerHeight * 0.4, vx: 0, vy: 0 };

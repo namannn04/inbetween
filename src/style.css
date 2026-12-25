@@ -47,9 +47,15 @@ h1 { font-size: clamp(1.7rem, 3.3vw, 3.2rem); max-width: 17em; font-stretch: 100
 /* icons */
 #icons { overflow-x: clip; background: #F1EEFC; padding: 130px var(--pad) clamp(110px, 17vh, 180px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 32px 4vw; align-items: center; }
 #icons h2 { font-size: clamp(1.9rem, 3.9vw, 4.4rem); } .icon-copy { display: grid; gap: 20px; }
-.icon-copy, .icon-row { position: relative; z-index: 2; transition: color .5s; } #icons.night :is(.icon-copy, .icon-row) { color: #fff; }
+.icon-copy, .icon-row { position: relative; z-index: 2; } .icon-copy > :not(nav), .icon-row { transition: color .5s; } #icons.night :is(.icon-copy, .icon-row) { color: #fff; }
 #icons canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } #icons .party { z-index: 6; }
 .icon-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px clamp(18px, 2.2vw, 42px); }
+/* the menu that the Menu icon opens */
+.drawer { position: absolute; left: -26px; right: 0; top: 50%; translate: 0 -50%; min-height: calc(100% + 170px); padding: 30px 38px; border-radius: 38px; background: var(--cobalt); color: #fff; display: grid; align-content: center; gap: 2px; z-index: 3; visibility: hidden; clip-path: circle(0 at 100% 20%); transition: clip-path .55s cubic-bezier(.5, 0, .2, 1), visibility 0s .55s; }
+.drawer.open { visibility: visible; clip-path: circle(150% at 100% 20%); transition: clip-path .75s var(--out), visibility 0s; }
+.drawer a { font: 800 clamp(1.25rem, 2.1vw, 2.2rem)/1.2 'Anybody Variable', sans-serif; font-stretch: 95%; text-decoration: none; padding: 7px 0; opacity: 0; transform: translateX(60px); transition: transform .3s, opacity .2s, font-stretch .45s var(--snap), color .2s; }
+.drawer.open a { opacity: 1; transform: none; transition: transform .7s var(--snap) calc(.12s + var(--i) * 55ms), opacity .25s calc(.12s + var(--i) * 55ms), font-stretch .45s var(--snap), color .2s; } .drawer a:hover { font-stretch: 130%; color: var(--butter); }
+.ic .fill { position: absolute; inset: 0; width: 100%; height: 100%; } .ic .fill path { fill: var(--tomato); } .ic .blob svg:last-child { position: relative; }
 .ic { position: relative; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .ic .body { display: block; position: relative; aspect-ratio: 1; will-change: transform; } .ic .blob { position: absolute; inset: -15%; background: #fff; } .ic .blob svg { display: block; }
 .ic .name { display: grid; justify-items: center; overflow: hidden; margin-top: 22px; font-size: clamp(.95rem, 1.2vw, 1.25rem); font-stretch: 90%; line-height: 1.3; } .ic .name span { grid-area: 1 / 1; transition: transform .45s var(--out); } .ic .name span:last-child { transform: translateY(120%); }
@@ -116,6 +122,8 @@ h1 { font-size: clamp(1.7rem, 3.3vw, 3.2rem); max-width: 17em; font-stretch: 100
 .clips span { position: absolute; left: 10px; top: 50%; translate: 0 -50%; font-size: .82rem; font-weight: 700; white-space: nowrap; } .clips div:nth-child(4), .clips div:nth-child(7) { color: #fff; }
 .head-line { position: absolute; top: -14px; bottom: -4px; width: 4px; margin-left: -2px; background: #fff; border-radius: 2px; pointer-events: none; box-shadow: 0 0 0 2px var(--ink); } .head-line::before { content: ''; position: absolute; left: 50%; top: -5px; width: 16px; height: 16px; border-radius: 4px; background: #fff; translate: -50% 0; rotate: 45deg; transition: scale .3s var(--snap); box-shadow: 0 0 0 2px var(--ink); } .bar-track:hover .head-line::before, .drag .head-line::before { scale: 1.35; }
 
+.mark { position: absolute; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; pointer-events: none; z-index: 3; } .mark svg { display: block; fill: var(--butter); stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; paint-order: stroke; }
+
 /* inspector */
 .inspector { margin: auto; border: 0; padding: 0; width: min(1080px, 94vw); max-height: 92svh; border-radius: 36px; overflow: hidden auto; color: var(--ink); background: #fff; }
 .inspector[open] { display: grid; grid-template-columns: 1.15fr 1fr; view-transition-name: sheet; } .inspector::backdrop { background: rgb(28 20 51 / .72); }
@@ -136,9 +144,11 @@ h1 { font-size: clamp(1.7rem, 3.3vw, 3.2rem); max-width: 17em; font-stretch: 100
 @media (max-width: 860px) {
   .word { grid-template-columns: repeat(3, 1fr); gap: 7vw 3vw; width: min(100%, calc((100svh - 400px) * 1.05)); }
   .hero-foot { flex-direction: column; align-items: flex-start; } .hero-cta { justify-content: flex-start; }
-  .head, .bench, .cinema, #icons { grid-template-columns: minmax(0, 1fr); } .grid { grid-template-columns: repeat(2, 1fr); } .tile { border-radius: 24px; } .tile .name { left: 14px; bottom: 12px; } .tile.wide { aspect-ratio: 1.9; } .icon-row { grid-template-columns: repeat(2, 1fr); }
+  .head, .bench, .cinema, #icons { grid-template-columns: minmax(0, 1fr); } .grid { grid-template-columns: repeat(2, 1fr); } .tile { border-radius: 24px; } .tile .name { left: 14px; bottom: 12px; } .tile.wide { aspect-ratio: 1.9; } .icon-row { grid-template-columns: repeat(2, 1fr); } .drawer { min-height: calc(100% + 24px); left: -8px; right: -8px; grid-template-columns: 1fr 1fr; padding: 18px 22px; }
   #email .stick { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding-top: 34px; gap: 10px; } .email-copy { gap: 12px; } .email-copy p:not(.weight) { font-size: .98rem; } .tabs button { padding: 0 13px; font-size: .95rem; } .env { width: min(88%, 44svh); } .mail { padding-bottom: 18px; } .mail p { font-size: .88rem; margin-bottom: 12px; } .mail h3 { margin-top: 14px; }
   .clips span { display: none; } .bar-time { width: 50px; } .screen { position: static; } .lanes canvas { min-height: 270px; height: 270px; }
   .inspector[open] { grid-template-columns: minmax(0, 1fr); } .ins-stage { min-height: 0; height: 36svh; } .ins-stage svg { max-height: 33svh; } .ins-side { padding: 24px 20px; gap: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } #email { height: auto; } }
+/* names stay readable in front of the equaliser */
+.ic .name span { padding: 1px 12px; border-radius: 12px; } #icons.playing .ic .name span { background: #F1EEFC; } #icons.playing.night .ic .name span { background: #2B1F5C; }
