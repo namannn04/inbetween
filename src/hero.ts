@@ -1,4 +1,4 @@
-import { $, C, Spring, calm, clamp, mouse, whileVisible } from './util';
+import { $, C, Spring, calm, clamp, mouse, smooth, whileVisible } from './util';
 
 const T = 84;
 const LETTERS = [
@@ -36,7 +36,7 @@ export function hero() {
 
   const ball = { x: 40, v: 0 }, tilt = new Spring(0, 90, 10);
   const string = new Spring(0, 900, 5), string2 = new Spring(0, 2600, 8);
-  let hop = 5;
+  let hop = 5, stride = 1, pace = 4.6;
   let side = 0, spinA = 0, dotT = calm ? 0.4 : 0, dotAmp = 1, stemSq = 0;
   L[3].svg.addEventListener('pointerenter', () => { dotAmp = 1.8; });
 
@@ -60,7 +60,9 @@ export function hero() {
     const look = (i: number, r: number) => { const dx = mouse.x - L[i].cx, dy = mouse.y - L[i].cy, d = Math.hypot(dx, dy) || 1, q = Math.min(1, d / 200) * r; return [(dx / d) * q, (dy / d) * q]; };
 
     { // M walks on the spot
-      const { a } = L[0], w = t * (5 + L[0].near * 7), l1 = Math.max(0, Math.sin(w)) * 46, l2 = Math.max(0, -Math.sin(w)) * 46, sway = Math.sin(w) * 9, dip = Math.cos(w * 2) * 12;
+      // The stride adds up frame by frame, so a change of pace never skips a step.
+      pace += (4.6 + smooth(L[0].near) * 3.4 - pace) * (1 - Math.exp(-dt * 3.5)); stride += pace * dt;
+      const { a } = L[0], w = stride, l1 = Math.max(0, Math.sin(w)) * 46, l2 = Math.max(0, -Math.sin(w)) * 46, sway = Math.sin(w) * 9, dip = Math.cos(w * 2) * 12;
       const f1 = 48 + Math.cos(w) * 12, f2 = 252 - Math.cos(w) * 12;
       a.body.setAttribute('d', `M${f1} ${386 - l1}L${48 + sway} ${102 - l1 * 0.12}L${150 + sway * 0.6} ${262 + dip}L${252 + sway} ${102 - l2 * 0.12}L${f2} ${386 - l2}`);
       a.f1.setAttribute('transform', `translate(${f1 + 9} ${386 - l1}) rotate(${-l1 * 0.35})`); a.f2.setAttribute('transform', `translate(${f2 + 9} ${386 - l2}) rotate(${-l2 * 0.35})`);
