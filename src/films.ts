@@ -21,7 +21,7 @@ export function films() {
     $('.screen').animate([{ transform: 'scale(.965)' }, { transform: 'scale(1)' }], { duration: 520, easing: 'cubic-bezier(.3,1.6,.5,1)' });
   };
   F.forEach(([, n, d], i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<b>${n}</b><span>${d}</span>`; b.onclick = () => pick(i); b.onpointerenter = (e) => { if (e.pointerType === 'mouse') pick(i); }; b.onfocus = () => pick(i); btns.push(b); li.append(b); ul.append(li); });
-  if (calm) v.controls = true;
+  if (calm) v.controls = true; else v.onended = () => pick((cur + 1) % F.length);
   pick(0);
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (calm) return; seen ? v.play().catch(() => { v.controls = true; }) : v.pause(); }, { threshold: 0.25 }).observe(v);
 }

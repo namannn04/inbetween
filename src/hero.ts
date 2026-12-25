@@ -36,11 +36,14 @@ export function hero() {
 
   const ball = { x: 40, v: 0 }, tilt = new Spring(0, 90, 10);
   const string = new Spring(0, 900, 5), string2 = new Spring(0, 2600, 8);
+  let hop = 5;
   let side = 0, spinA = 0, dotT = calm ? 0.4 : 0, dotAmp = 1, stemSq = 0;
   L[3].svg.addEventListener('pointerenter', () => { dotAmp = 1.8; });
 
   const draw = (t: number, dt: number) => {
     measure();
+    // Now and then a jump runs through the whole word.
+    if ((hop -= dt) < 0) { hop = 6.5; L.forEach((l, i) => setTimeout(() => { if (l.y > -5) { l.vy = -1080; l.sq.v -= 2.4; } }, i * 95)); }
     const out = clamp(scrollY / innerHeight);
     L.forEach((l, i) => {
       l.wait -= dt;

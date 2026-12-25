@@ -11,6 +11,7 @@ const PRE: [string, Q][] = [['Overshoot', [0.34, 1.45, 0.5, 1]], ['Linear', [0, 
 
 export function curve() {
   const svg = $<SVGSVGElement>('.editor svg'), code = $('.css code'), btn = $<HTMLButtonElement>('.css'), pre = $('.presets');
+  let touched = calm, round = 0;
   let q: Q = [...PRE[0][1]], target: Q = [...q], drag = -1;
   const N = 400;
   svg.innerHTML = `<g stroke="${C.ink}" stroke-opacity=".14" stroke-width="2">${[0, 1, 2, 3, 4].map((i) => `<path d="M${i * 100} 0V400M0 ${i * 100}H400"/>`).join('')}</g>
@@ -32,17 +33,20 @@ export function curve() {
   const set = (i: number, x: number, y: number) => { target[i * 2] = q[i * 2] = clamp(x); target[i * 2 + 1] = q[i * 2 + 1] = clamp(y, -0.45, 1.5); mark(-1); draw(); };
   const at = (e: PointerEvent) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM()!.inverse()); return [p.x / N, 1 - p.y / N]; };
   hs.forEach((h, i) => {
-    h.addEventListener('pointerdown', (e) => { drag = i; h.setPointerCapture(e.pointerId); h.classList.add('on'); });
+    h.addEventListener('pointerdown', (e) => { drag = i; touched = true; h.setPointerCapture(e.pointerId); h.classList.add('on'); });
     h.addEventListener('pointermove', (e) => { if (drag === i) { const [x, y] = at(e); set(i, x, y); } });
     for (const n of ['pointerup', 'pointercancel'] as const) h.addEventListener(n, () => { drag = -1; h.classList.remove('on'); });
-    h.addEventListener('keydown', (e) => { const d = ({ ArrowLeft: [-0.05, 0], ArrowRight: [0.05, 0], ArrowUp: [0, 0.05], ArrowDown: [0, -0.05] } as Record<string, number[]>)[e.key]; if (d) { e.preventDefault(); set(i, q[i * 2] + d[0], q[i * 2 + 1] + d[1]); } });
+    h.addEventListener('keydown', (e) => { const d = ({ ArrowLeft: [-0.05, 0], ArrowRight: [0.05, 0], ArrowUp: [0, 0.05], ArrowDown: [0, -0.05] } as Record<string, number[]>)[e.key]; if (d) { e.preventDefault(); touched = true; set(i, q[i * 2] + d[0], q[i * 2 + 1] + d[1]); } });
   });
-  PRE.forEach(([n, v], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.onclick = () => { target = [...v]; if (calm) q = [...v]; mark(i); draw(); }; pre.append(b); });
+  PRE.forEach(([n, v], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.onclick = () => { touched = true; target = [...v]; if (calm) q = [...v]; mark(i); draw(); }; pre.append(b); });
   mark(0); draw();
   btn.onclick = async () => { const s = $('span', btn); try { await navigator.clipboard.writeText(code.textContent!); s.textContent = 'Copied'; } catch { s.textContent = 'Select the text to copy it'; } setTimeout(() => { s.textContent = 'Copy'; }, 1600); };
 
   const s = fit($<HTMLCanvasElement>('.lanes canvas')), c = s.c, trail: number[] = [];
   const scene = (t: number) => {
+    // Until someone takes over, each lap shows the next preset.
+    const lap = Math.floor(t / 3.4);
+    if (lap !== round) { if (round && !touched) { const n = lap % PRE.length; target = [...PRE[n][1]]; mark(n); draw(); } round = lap; }
     let moved = false;
     if (drag < 0) q.forEach((v, i) => { if (Math.abs(target[i] - v) > 0.0005) { q[i] = lerp(v, target[i], 0.16); moved = true; } });
     if (moved) draw();
@@ -59,7 +63,7 @@ export function curve() {
     // roll
     const R = r * 1.15; c.save(); c.translate(x, row * 2 - 8 - R); c.rotate((x - m) / R); c.fillStyle = C.cobalt; c.beginPath(); c.arc(0, 0, R, 0, 7); c.fill(); c.fillStyle = '#fff'; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, R, (i * 2 * Math.PI) / 3, (i * 2 * Math.PI) / 3 + Math.PI / 3); c.fill(); } c.fillStyle = C.cobalt; c.beginPath(); c.arc(0, 0, R * 0.36, 0, 7); c.fill(); c.restore();
     // stretch
-    c.fillStyle = C.green; c.beginPath(); c.roundRect(m - R, row * 3 - 8 - R * 1.7, Math.max(R * 1.7, x - m + R * 2), R * 1.7, R * 0.5); c.fill(); const ex = Math.max(m + R * 0.1, x); c.fillStyle = C.ink; for (const k of [0, 1]) { c.beginPath(); c.ellipse(ex + k * R * 0.6, row * 3 - 8 - R * 0.95, R * 0.13, R * 0.18, 0, 0, 7); c.fill(); }
+    c.fillStyle = C.green; c.beginPath(); c.roundRect(m - R, row * 3 - 8 - R * 1.7, Math.max(R * 2, x - m + R * 2), R * 1.7, R * 0.5); c.fill(); const ex = Math.max(m, x); c.fillStyle = C.ink; for (const k of [0, 1]) { c.beginPath(); c.ellipse(ex + k * R * 0.6, row * 3 - 8 - R * 0.95, R * 0.13, R * 0.18, 0, 0, 7); c.fill(); }
   };
   if (calm) new ResizeObserver(() => scene(0.62)).observe(s.c.canvas); else whileVisible($('#curve'), scene);
 }
