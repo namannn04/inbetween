@@ -1,6 +1,6 @@
 import lottie, { type AnimationItem } from 'lottie-web/build/player/lottie_light';
 import sizes from './sizes.json';
-import { $, C, asset, calm } from './util';
+import { $, $$, C, asset, calm } from './util';
 
 type Json = any;
 const S = sizes as Record<string, { kb: number; gz: number; frames: number }>;
@@ -41,7 +41,7 @@ export function library() {
   }), { rootMargin: '15%' });
   ITEMS.forEach(([id, name, , bg, size], i) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = `tile ${size ?? ''}`; b.dataset.id = id; b.style.setProperty('--bg', bg);
+    b.type = 'button'; b.className = `tile ${size ?? ''}`; b.dataset.id = id; b.style.setProperty('--bg', bg); b.style.setProperty('--n', String(i % 4));
     if (bg === C.cobalt || id === 'lost') b.classList.add('dark');
     b.innerHTML = `<span class="art"></span><span class="name">${name}</span>`;
     b.onclick = () => inspect(i, b);
@@ -98,25 +98,45 @@ async function inspect(i: number, from: HTMLElement) {
     inp.oninput = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const v = un(inp.value); refs.forEach((r) => v.forEach((q, n) => { r[n] = q; })); mount(an!.currentFrame, !an!.isPaused); }); };
     box.append(inp);
   }
+  // The tile itself grows into the stage, and shrinks back on close.
+  const doc = document as Document & { startViewTransition?: (f: () => void) => { finished: Promise<void> } };
+  const morph = (a: HTMLElement, b: HTMLElement, change: () => void) => {
+    if (calm || !doc.startViewTransition) return change();
+    a.style.setProperty('view-transition-name', 'tile');
+    const done = () => { b.style.removeProperty('view-transition-name'); };
+    doc.startViewTransition(() => { a.style.removeProperty('view-transition-name'); b.style.setProperty('view-transition-name', 'tile'); change(); }).finished.then(done, done);
+  };
+  const shut = () => { if (dlg.open) morph(stage, from, () => dlg.close()); };
   dlg.onclose = () => { ticket++; an?.destroy(); an = null; stage.innerHTML = ''; document.dispatchEvent(new Event('unlock')); from.focus({ preventScroll: true }); };
-  dlg.onclick = (e) => { if (e.target === dlg) dlg.close(); };
-  $('.close', dlg).onclick = () => dlg.close();
+  dlg.oncancel = (e) => { e.preventDefault(); shut(); };
+  dlg.onclick = (e) => { if (e.target === dlg) shut(); };
+  $('.close', dlg).onclick = shut;
   document.dispatchEvent(new Event('lock'));
-  dlg.showModal(); mount(calm ? Math.round(data.op * 0.6) : 0, !calm);
+  morph(from, stage, () => { dlg.showModal(); mount(calm ? Math.round(data.op * 0.6) : 0, !calm); });
 }
 
 // ---------- icons ----------
-const ICONS = [['i-menu', 'Menu'], ['i-heart', 'Like'], ['i-play', 'Play'], ['i-save', 'Save'], ['i-download', 'Download'], ['i-toggle', 'Switch'], ['i-add', 'Add'], ['i-eye', 'Show or hide']];
+// id, name before, name after, does the flooded tile need white text
+const ICONS: [string, string, string, boolean?][] = [['i-menu', 'Menu', 'Close', true], ['i-heart', 'Like', 'Liked'], ['i-play', 'Play', 'Pause'], ['i-save', 'Save', 'Saved'], ['i-download', 'Download', 'Got it'], ['i-toggle', 'Day', 'Night', true], ['i-add', 'Add', 'Added', true], ['i-eye', 'Awake', 'Asleep']];
 export function icons() {
-  const row = $('.icon-row');
-  ICONS.forEach(([id, label], i) => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'ic'; b.setAttribute('aria-label', label); b.setAttribute('aria-pressed', 'false');
+  const row = $('.icon-row'), flips: (() => void)[] = [];
+  let touched = false, seen = false, turn = 0;
+  ICONS.forEach(([id, off, onName, light], i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tile ic'; b.setAttribute('aria-label', `${off} icon`); b.setAttribute('aria-pressed', 'false'); b.style.setProperty('--n', String(i % 4));
+    b.innerHTML = `<span class="art"></span><span class="name"><span>${off}</span><span>${onName}</span></span>`;
+    if (light) b.classList.add('light');
     row.append(b);
-    let on = false, touched = false, a: AnimationItem | undefined;
-    const flip = () => { if (!a) return; on = !on; b.setAttribute('aria-pressed', String(on)); a.playSegments(on ? [0, 30] : [30, 60], true); };
-    load(id).then((d) => { a = make(b, d, { loop: false, autoplay: false }); });
+    let on = false, want = false, busy = false, a: AnimationItem | undefined;
+    // A click during a change speeds it up and queues the next one, so nothing ever jumps.
+    const go = () => { if (!a || busy || on === want) return; on = want; busy = true; a.setSpeed(1); b.setAttribute('aria-pressed', String(on)); if (calm) { a.goToAndStop(on ? 59 : 0, true); busy = false; } else a.playSegments(on ? [0, 60] : [60, 100], true); };
+    const flip = () => { want = !want; if (busy) a!.setSpeed(2.6); go(); };
+    load(id).then((d) => { a = make($('.art', b), d, { loop: false, autoplay: false }); a.addEventListener('complete', () => { busy = false; go(); }); go(); });
     b.onclick = () => { touched = true; flip(); };
-    // A first wave across the row shows that they react.
-    if (!calm) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); setTimeout(() => { if (touched) return; flip(); setTimeout(() => { if (!touched) flip(); }, 900); }, 350 + i * 90); }, { threshold: 0.8 }).observe(b);
+    flips.push(flip);
   });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.35 }).observe(row);
+  // Until the first click, the icons take turns by themselves.
+  const pop = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); pop.unobserve(e.target); } }), { threshold: 0.12 });
+  $$('.tile').forEach((t) => pop.observe(t));
+  if (!calm) setInterval(() => { if (seen && !touched && !document.hidden) flips[[0, 5, 2, 7, 4, 1, 6, 3][turn++ % 8]](); }, 1000);
 }
