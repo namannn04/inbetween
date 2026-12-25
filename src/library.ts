@@ -14,21 +14,35 @@ export const load = (n: string): Promise<Json> => {
 export const make = (container: Element, data: Json, o: { loop?: boolean; autoplay?: boolean; cover?: boolean } = {}) =>
   lottie.loadAnimation({ container, animationData: data, renderer: 'svg', loop: o.loop ?? true, autoplay: o.autoplay ?? true, rendererSettings: { preserveAspectRatio: o.cover ? 'xMidYMax slice' : 'xMidYMid meet' } });
 
-// id, name, where it goes, tile colour, tile shape
-const ITEMS: [string, string, string, string, string?][] = [
-  ['hello', 'Welcome', 'First screen, first email, first hello.', C.lilac, 'big'],
-  ['sent', 'Message sent', 'After a form or a contact page.', C.pink],
-  ['success', 'Success', 'Payment done, booking made, task finished.', '#FFF'],
-  ['email-shipping', 'On its way', 'Order tracking and shipping pages.', C.sky, 'wide'],
-  ['lost', 'Nothing here', 'A 404 page or an empty search.', '#4A3B8F'],
-  ['launch', 'Launch', 'Onboarding, upgrades and big releases.', '#FFE08A'],
-  ['bag', 'Add to bag', 'Shops, carts and wish lists.', '#BFE9DC'],
-  ['alert', 'New alert', 'Notifications and reminders.', C.cobalt],
-  ['loader', 'Loading', 'Any wait longer than a second.', '#FFD9C9'],
-  ['secure', 'Locked', 'Sign up, passwords and privacy.', C.pink],
-  ['savings', 'Savings', 'Finance, rewards and cashback.', '#BBD0FF'],
-  ['grow', 'Growing', 'Progress, habits and slow, steady wins.', '#D9F2C4'],
+// id, name, where it goes, tile colour, group, tile shape. Every group fills
+// whole rows on both the 4 and the 2 column grid.
+const ITEMS: [string, string, string, string, string, string?][] = [
+  ['hello', 'Welcome', 'First screen, first email, first hello.', C.lilac, 'talk', 'big'],
+  ['sent', 'Message sent', 'After a form or a contact page.', C.pink, 'talk'],
+  ['success', 'Success', 'Payment done, booking made, task finished.', '#FFF', 'shop'],
+  ['scene-work', 'Late night', 'Blog covers, about pages and “we’re on it” screens.', '#4A3B8F', 'scene', 'wide'],
+  ['assistant', 'Assistant', 'Help, chatbots and AI features.', '#BBD0FF', 'app'],
+  ['bag', 'Add to bag', 'Shops, carts and wish lists.', '#BFE9DC', 'shop'],
+  ['email-shipping', 'On its way', 'Order tracking and shipping pages.', C.sky, 'shop', 'wide'],
+  ['scene-explore', 'Dive in', 'Search, discovery and product tours.', '#4A7BFF', 'scene', 'wide'],
+  ['chat', 'Chat', 'Messaging, comments and support.', '#FFD9C9', 'talk'],
+  ['alert', 'New alert', 'Notifications and reminders.', C.cobalt, 'talk'],
+  ['food', 'Order up', 'Food delivery, menus and recipes.', '#D9F2C4', 'shop'],
+  ['lost', 'Nothing here', 'A 404 page or a dead link.', '#4A3B8F', 'app'],
+  ['launch', 'Launch', 'Onboarding, upgrades and big releases.', '#FFE08A', 'app'],
+  ['photo', 'Say cheese', 'Profile photos, uploads and galleries.', C.pink, 'talk'],
+  ['scene-summit', 'You made it', 'Goals reached, courses finished, big milestones.', '#FFD3C2', 'scene', 'wide'],
+  ['break', 'Take a break', 'Cafés, tips and “back in a minute” pages.', '#BFE9DC', 'shop'],
+  ['secure', 'Locked', 'Sign up, passwords and privacy.', C.pink, 'app'],
+  ['loader', 'Loading', 'Any wait longer than a second.', '#FFD9C9', 'app'],
+  ['gift', 'Surprise', 'Rewards, referrals and birthdays.', '#FFE08A', 'shop'],
+  ['scene-offline', 'Offline', 'No connection, maintenance or a day off.', '#2B1F5C', 'scene', 'wide'],
+  ['empty', 'Empty box', 'Empty lists, inboxes and searches.', C.lilac, 'app'],
+  ['report', 'Going up', 'Dashboards, reports and results.', '#FFF', 'app'],
+  ['savings', 'Savings', 'Finance, rewards and cashback.', '#BBD0FF', 'shop'],
+  ['grow', 'Growing', 'Progress, habits and slow, steady wins.', '#D9F2C4', 'app'],
 ];
+const GROUPS = [['', 'All'], ['scene', 'Big scenes'], ['app', 'App moments'], ['shop', 'Shopping'], ['talk', 'Messages']];
 
 export function library() {
   const grid = $('.grid');
@@ -38,19 +52,41 @@ export function library() {
       el.an = null;
       const d = await load(el.dataset.id!);
       el.an = make($('.art', el), d, { autoplay: !calm, cover: el.classList.contains('wide') });
+      // Let things fly right to the tile's edge, not just the file's frame.
+      if (!el.classList.contains('wide')) $('svg > g', el).removeAttribute('clip-path');
       if (calm) el.an.goToAndStop(d.op * 0.62, true);
     } else if (el.an && !calm) e.isIntersecting ? el.an.play() : el.an.pause();
   }), { rootMargin: '15%' });
-  ITEMS.forEach(([id, name, , bg, size], i) => {
+  ITEMS.forEach(([id, name, , bg, group, size], i) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = `tile ${size ?? ''}`; b.dataset.id = id; b.style.setProperty('--bg', bg); b.style.setProperty('--n', String(i % 4));
+    b.type = 'button'; b.className = `tile ${size ?? ''}`; b.dataset.id = id; b.dataset.group = group; b.style.setProperty('--bg', bg); b.style.setProperty('--n', String(i % 4));
     if (bg === C.cobalt || id === 'lost') b.classList.add('dark');
     b.innerHTML = `<span class="art"></span><span class="name">${name}</span>`;
     b.onclick = () => inspect(i, b);
     grid.append(b); io.observe(b);
   });
   const pop = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); pop.unobserve(e.target); } }), { threshold: 0.12 });
-  $$('.tile').forEach((t) => pop.observe(t));
+  const tiles = $$('.tile'); tiles.forEach((t) => pop.observe(t));
+
+  // Filter: what leaves shrinks away, what stays slides to its new place.
+  const bar = $('.filters'); let turn = 0;
+  const pick = async (key: string, btn: HTMLElement) => {
+    if (btn.getAttribute('aria-pressed') === 'true') return;
+    [...bar.children].forEach((c) => c.setAttribute('aria-pressed', String(c === btn)));
+    const mine = ++turn, fits = (t: HTMLElement) => !key || t.dataset.group === key;
+    if (!calm) await Promise.all(tiles.filter((t) => !t.hidden && !fits(t)).map((t) => t.animate([{ scale: 1, opacity: 1 }, { scale: 0.6, opacity: 0 }], { duration: 190, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {})));
+    if (mine !== turn) return;
+    const was = new Map(tiles.filter((t) => !t.hidden && fits(t)).map((t) => [t, [t.offsetLeft, t.offsetTop]]));
+    grid.classList.toggle('scenes', key === 'scene');
+    grid.classList.toggle('scenes', key === 'scene');
+    tiles.forEach((t) => { t.getAnimations().forEach((a) => { if (!(a instanceof CSSTransition)) a.cancel(); }); t.hidden = !fits(t); if (!t.hidden) t.classList.add('in'); });
+    if (calm) return;
+    let n = 0;
+    tiles.filter((t) => !t.hidden).forEach((t) => { const o = was.get(t), ease = 'cubic-bezier(.3, 1.3, .4, 1)';
+      if (o) t.animate([{ translate: `${o[0] - t.offsetLeft}px ${o[1] - t.offsetTop}px` }, { translate: '0 0' }], { duration: 620, easing: ease });
+      else t.animate([{ scale: 0.5, opacity: 0 }, { opacity: 1, offset: 0.4 }, { scale: 1, opacity: 1 }], { duration: 560, delay: Math.min(n++, 8) * 40, easing: ease, fill: 'backwards' }); });
+  };
+  GROUPS.forEach(([key, name]) => { const b = document.createElement('button'), n = key ? ITEMS.filter((i) => i[4] === key).length : ITEMS.length; b.type = 'button'; b.innerHTML = `${name} <small>${n}</small>`; b.setAttribute('aria-pressed', String(!key)); b.onclick = () => pick(key, b); bar.append(b); });
 }
 
 // ---------- inspector ----------
@@ -67,11 +103,11 @@ function paints(j: Json, out: number[][] = []): number[][] {
 
 let an: AnimationItem | null = null, speed = 1, url = '', ticket = 0;
 async function inspect(i: number, from: HTMLElement) {
-  const [id, name, use, bg] = ITEMS[i], dlg = $<HTMLDialogElement>('.inspector'), stage = $('.ins-stage'), mine = ++ticket;
+  const [id, name, use, bg, , size] = ITEMS[i], dlg = $<HTMLDialogElement>('.inspector'), stage = $('.ins-stage'), mine = ++ticket;
   const range = $<HTMLInputElement>('.scrub input'), out = $('.scrub output'), play = $('.ins-play'), dl = $<HTMLAnchorElement>('.ins-foot a');
   const data = await load(id);
   if (mine !== ticket) return;
-  stage.style.background = bg; $('#ins-title').textContent = name; $('.ins-use').textContent = use;
+  stage.style.background = size === 'wide' ? C.ink : bg; stage.classList.toggle('scene', size === 'wide'); $('#ins-title').textContent = name; $('.ins-use').textContent = use;
   $('.ins-foot span').textContent = `${S[id].kb} KB, or ${S[id].gz} KB gzipped`;
   range.max = String(data.op - 1); dl.download = `${id}.json`;
 
