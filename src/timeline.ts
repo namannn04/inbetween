@@ -22,5 +22,17 @@ export function timeline(lenis: Lenis | null) {
   track.addEventListener('pointermove', (e) => { if (drag) seek(e); });
   for (const n of ['pointerup', 'pointercancel'] as const) track.addEventListener(n, () => { drag = false; track.classList.remove('drag'); });
   track.addEventListener('keydown', (e) => { const d = ({ ArrowRight: 0.02, ArrowLeft: -0.02, ArrowUp: 0.02, ArrowDown: -0.02 } as Record<string, number>)[e.key]; if (d) { e.preventDefault(); to(scrollY + d * max(), true); } });
+  // The Save icon really saves: a star flies down and marks this spot on the timeline.
+  let mark: HTMLElement | null = null;
+  document.addEventListener('save-spot', (e) => {
+    const { on, x, y } = (e as CustomEvent<{ on: boolean; x: number; y: number }>).detail, old = mark; mark = null;
+    old?.getAnimations().forEach((a) => a.cancel()); old?.animate([{ scale: 1 }, { scale: 1.5, offset: 0.35 }, { scale: 0 }], 280).finished.then(() => old.remove(), () => old.remove());
+    if (!on) return;
+    const m = document.createElement('div'); mark = m; m.className = 'mark'; m.style.left = `${clamp(scrollY / max()) * 100}%`;
+    m.innerHTML = '<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-9 2.7-3.2 9-2.6 4.3 1.6 5.6 7.8 0 4.6-5.6 7.8-4.3 1.6-9-2.6-2.7-3.2Z"/></svg>'; track.append(m);
+    if (!lenis) return;
+    const r = m.getBoundingClientRect(), dx = x - r.left - r.width / 2, dy = y - r.top - r.height / 2, f = Array.from({ length: 25 }, (_, i) => { const u = i / 24; return { transform: `translate(${dx * (1 - u)}px, ${dy * (1 - u * u) - Math.sin(u * Math.PI) * 110}px) rotate(${(1 - u) * -540}deg) scale(${1 + (1 - u) * 1.9})` }; });
+    m.animate(f, { duration: 900, delay: 420, easing: 'cubic-bezier(.45,0,.7,.8)', fill: 'backwards' }).finished.then(() => { m.animate([{ scale: '1.7 .6' }, { scale: '.8 1.4', offset: 0.4 }, { scale: 1 }], { duration: 420, easing: 'ease-out' }); clips.animate([{ transform: 'translateY(6px)' }, { transform: 'translateY(-3px)', offset: 0.5 }, { transform: 'none' }], 360); }, () => {});
+  });
   addEventListener('scroll', update, { passive: true }); new ResizeObserver(layout).observe(document.body); layout();
 }
