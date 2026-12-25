@@ -3,10 +3,12 @@ import sizes from './sizes.json';
 import { $, $$, C, asset, calm } from './util';
 
 type Json = any;
-const S = sizes as Record<string, { kb: number; gz: number; frames: number }>;
+const S = sizes as Record<string, { kb: number; gz: number; frames: number; v: string }>;
+// The version in the address changes with the file, so a browser can never
+// pair new code with an old animation from its cache.
 const cache = new Map<string, Promise<Json>>();
 export const load = (n: string): Promise<Json> => {
-  if (!cache.has(n)) cache.set(n, fetch(asset(`lottie/${n}.json`)).then((r) => { if (!r.ok) throw new Error(n); return r.json(); }));
+  if (!cache.has(n)) cache.set(n, fetch(asset(`lottie/${n}.json?v=${S[n].v}`)).then((r) => { if (!r.ok) throw new Error(n); return r.json(); }));
   return cache.get(n)!.then((j) => structuredClone(j));
 };
 export const make = (container: Element, data: Json, o: { loop?: boolean; autoplay?: boolean; cover?: boolean } = {}) =>
@@ -47,6 +49,8 @@ export function library() {
     b.onclick = () => inspect(i, b);
     grid.append(b); io.observe(b);
   });
+  const pop = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); pop.unobserve(e.target); } }), { threshold: 0.12 });
+  $$('.tile').forEach((t) => pop.observe(t));
 }
 
 // ---------- inspector ----------
@@ -113,30 +117,4 @@ async function inspect(i: number, from: HTMLElement) {
   $('.close', dlg).onclick = shut;
   document.dispatchEvent(new Event('lock'));
   morph(from, stage, () => { dlg.showModal(); mount(calm ? Math.round(data.op * 0.6) : 0, !calm); });
-}
-
-// ---------- icons ----------
-// id, name before, name after, does the flooded tile need white text
-const ICONS: [string, string, string, boolean?][] = [['i-menu', 'Menu', 'Close', true], ['i-heart', 'Like', 'Liked'], ['i-play', 'Play', 'Pause'], ['i-save', 'Save', 'Saved'], ['i-download', 'Download', 'Got it'], ['i-toggle', 'Day', 'Night', true], ['i-add', 'Add', 'Added', true], ['i-eye', 'Awake', 'Asleep']];
-export function icons() {
-  const row = $('.icon-row'), flips: (() => void)[] = [];
-  let touched = false, seen = false, turn = 0;
-  ICONS.forEach(([id, off, onName, light], i) => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'tile ic'; b.setAttribute('aria-label', `${off} icon`); b.setAttribute('aria-pressed', 'false'); b.style.setProperty('--n', String(i % 4));
-    b.innerHTML = `<span class="art"></span><span class="name"><span>${off}</span><span>${onName}</span></span>`;
-    if (light) b.classList.add('light');
-    row.append(b);
-    let on = false, want = false, busy = false, a: AnimationItem | undefined;
-    // A click during a change speeds it up and queues the next one, so nothing ever jumps.
-    const go = () => { if (!a || busy || on === want) return; on = want; busy = true; a.setSpeed(1); b.setAttribute('aria-pressed', String(on)); if (calm) { a.goToAndStop(on ? 59 : 0, true); busy = false; } else a.playSegments(on ? [0, 60] : [60, 100], true); };
-    const flip = () => { want = !want; if (busy) a!.setSpeed(2.6); go(); };
-    load(id).then((d) => { a = make($('.art', b), d, { loop: false, autoplay: false }); a.addEventListener('complete', () => { busy = false; go(); }); go(); });
-    b.onclick = () => { touched = true; flip(); };
-    flips.push(flip);
-  });
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.35 }).observe(row);
-  // Until the first click, the icons take turns by themselves.
-  const pop = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); pop.unobserve(e.target); } }), { threshold: 0.12 });
-  $$('.tile').forEach((t) => pop.observe(t));
-  if (!calm) setInterval(() => { if (seen && !touched && !document.hidden) flips[[0, 5, 2, 7, 4, 1, 6, 3][turn++ % 8]](); }, 1000);
 }

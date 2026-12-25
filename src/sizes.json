@@ -2,116 +2,139 @@
  "alert": {
   "kb": 14.5,
   "gz": 1.6,
-  "frames": 160
+  "frames": 160,
+  "v": "293a3b0a"
  },
  "bag": {
   "kb": 16.2,
   "gz": 1.6,
-  "frames": 200
+  "frames": 200,
+  "v": "6d788c7d"
  },
  "delivery": {
   "kb": 41.2,
   "gz": 2.2,
-  "frames": 120
+  "frames": 120,
+  "v": "57f94641"
  },
  "grow": {
   "kb": 18.8,
   "gz": 1.6,
-  "frames": 260
+  "frames": 260,
+  "v": "e2af288a"
  },
  "hello": {
   "kb": 15.7,
   "gz": 1.4,
-  "frames": 144
+  "frames": 144,
+  "v": "1f2f071c"
  },
  "launch": {
   "kb": 57.8,
   "gz": 3.4,
-  "frames": 120
+  "frames": 120,
+  "v": "dfabb044"
  },
  "loader": {
   "kb": 13.1,
   "gz": 1.2,
-  "frames": 144
+  "frames": 144,
+  "v": "efe7e51b"
  },
  "lost": {
   "kb": 20.1,
   "gz": 1.8,
-  "frames": 240
+  "frames": 240,
+  "v": "74fe7c86"
  },
  "savings": {
   "kb": 16.9,
   "gz": 1.8,
-  "frames": 150
+  "frames": 150,
+  "v": "01dbd0f3"
  },
  "secure": {
   "kb": 13.2,
   "gz": 1.5,
-  "frames": 200
+  "frames": 200,
+  "v": "92807d8d"
  },
  "sent": {
   "kb": 11.7,
   "gz": 1.4,
-  "frames": 180
+  "frames": 180,
+  "v": "4050914e"
  },
  "success": {
   "kb": 23,
   "gz": 2.3,
-  "frames": 170
+  "frames": 170,
+  "v": "f3df032a"
  },
  "i-add": {
-  "kb": 13.7,
-  "gz": 1.2,
-  "frames": 100
+  "kb": 15.1,
+  "gz": 1.3,
+  "frames": 100,
+  "v": "794d1d2e"
  },
  "i-download": {
-  "kb": 10.7,
+  "kb": 12.4,
   "gz": 1.2,
-  "frames": 100
+  "frames": 100,
+  "v": "df1c4c2e"
  },
  "i-eye": {
-  "kb": 11,
+  "kb": 11.2,
   "gz": 1.3,
-  "frames": 100
+  "frames": 100,
+  "v": "8a2d61af"
  },
  "i-heart": {
-  "kb": 14.5,
-  "gz": 1.6,
-  "frames": 100
+  "kb": 14.8,
+  "gz": 1.7,
+  "frames": 100,
+  "v": "9a9edc29"
  },
  "i-menu": {
-  "kb": 6.3,
+  "kb": 6.6,
   "gz": 0.9,
-  "frames": 100
+  "frames": 100,
+  "v": "cf94bc40"
  },
  "i-play": {
-  "kb": 10.8,
-  "gz": 1.1,
-  "frames": 100
+  "kb": 11.1,
+  "gz": 1.2,
+  "frames": 100,
+  "v": "3c75bb8b"
  },
  "i-save": {
-  "kb": 9.3,
+  "kb": 9.6,
   "gz": 1.2,
-  "frames": 100
+  "frames": 100,
+  "v": "e5f973f1"
  },
  "i-toggle": {
-  "kb": 14.4,
-  "gz": 1.7,
-  "frames": 100
+  "kb": 14.6,
+  "gz": 1.8,
+  "frames": 100,
+  "v": "67b54ba4"
  },
  "email-reset": {
   "kb": 84.5,
   "gz": 3.7,
-  "frames": 200
+  "frames": 200,
+  "v": "fb15032d"
  },
  "email-shipping": {
   "kb": 54.9,
   "gz": 2.8,
-  "frames": 120
+  "frames": 120,
+  "v": "89c5b41b"
  },
  "email-welcome": {
   "kb": 34.6,
   "gz": 2.7,
-  "frames": 144
+  "frames": 144,
+  "v": "0549a81f"
  }
 }
