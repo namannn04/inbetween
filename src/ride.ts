@@ -38,7 +38,7 @@ export function ride() {
     const kx = x0 + Math.cos(t) * a, ky = y0 + Math.sin(t) * a;
     c.strokeStyle = C.ink; c.lineWidth = w; c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(lerp(x0, kx, 0.9), lerp(y0, ky, 0.9), kx, ky); c.lineTo(x1, y1); c.stroke();
   };
-  const cloud = (x: number, y: number, k: number, f: string) => { c.fillStyle = f; c.beginPath(); c.roundRect(x - 90 * k, y - 22 * k, 180 * k, 44 * k, 22 * k); c.arc(x - 28 * k, y - 26 * k, 40 * k, 0, 7); c.arc(x + 30 * k, y - 18 * k, 30 * k, 0, 7); c.fill(); };
+  const cloud = (x: number, y: number, k: number, f: string) => { c.fillStyle = f; c.beginPath(); c.roundRect(x - 90 * k, y - 22 * k, 180 * k, 44 * k, 22 * k); c.moveTo(x, y); c.arc(x - 28 * k, y - 26 * k, 40 * k, 0, 7); c.moveTo(x, y); c.arc(x + 30 * k, y - 18 * k, 30 * k, 0, 7); c.fill(); };
   // repeat fn over an endless strip that slides at its own depth
   const strip = (cam: number, depth: number, gap: number, W: number, fn: (x: number, i: number) => void) => { const o = cam * depth; for (let i = Math.floor((o - 300) / gap); i * gap - o < W + 300; i++) fn(i * gap - o, i); };
 
@@ -79,7 +79,7 @@ export function ride() {
       if (hash(i + 21) < 0.16) return;
       c.fillStyle = f; c.fillRect(x, y - h, w, h);
       if (roof === 0) poly(f, x - 8, y - h, x + w / 2, y - h - 50, x + w + 8, y - h);
-      else if (roof === 1) { c.beginPath(); c.arc(x + w / 2, y - h, w / 2, Math.PI, 0); c.fill(); }
+      else if (roof === 1) { c.beginPath(); c.arc(x + w / 2, y - h + 1, w / 2, Math.PI, 0); c.fill(); }
       else if (roof === 2) c.fillRect(x + w * 0.6, y - h - 38, 18, 40);
       for (let a = 0; a < 3; a++) for (let b = 0; b < Math.floor(h / 44); b++) { const on = hash(i * 31 + a * 7 + b * 13) < 0.62; c.fillStyle = on && lit > hash(i + a * 3 + b * 5) * 0.9 ? '#FFD666' : css(mix(col[4], col[5], on ? 0.6 : 0.45)); c.fillRect(x + 16 + a * ((w - 32) / 2.6), y - h + 18 + b * 42, 15, 21); }
     });

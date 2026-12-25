@@ -55,6 +55,6 @@ export function finale() {
   };
   build();
   if (calm) { started = true; for (let i = 0; i < count(); i++) { spawn(i); for (let n = 0; n < 12; n++) Engine.update(eng, 16); } for (let n = 0; n < 260; n++) Engine.update(eng, 16); const once = () => draw(1, 0.016); once(); new ResizeObserver(once).observe(cv); return; }
-  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { started = true; o.disconnect(); } }, { threshold: 0.35 }).observe(sec);
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { started = true; o.disconnect(); } }, { threshold: 0.8 }).observe(sec);
   whileVisible(sec, draw, '0px');
 }
