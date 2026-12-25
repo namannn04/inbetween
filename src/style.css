@@ -45,12 +45,15 @@ h1 { font-size: clamp(1.7rem, 3.3vw, 3.2rem); max-width: 17em; font-stretch: 100
 .tile:active { transform: scale(.96); }
 
 /* icons */
-#icons { background: #F1EEFC; padding: 40px var(--pad) clamp(90px, 15vh, 160px); } #icons h2 { font-size: clamp(1.9rem, 3.9vw, 4.4rem); }
-#icons { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 32px 4vw; align-items: center; } .icon-copy { display: grid; gap: 20px; }
-.icon-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(10px, 1.2vw, 20px); }
-.tile.ic { --bg: #fff; } .tile.ic .art { inset: 0; } .tile.ic:hover .art { transform: none; }
-.tile.ic .name { display: grid; overflow: hidden; text-align: left; } .tile.ic .name span { grid-area: 1 / 1; transition: transform .45s var(--out), color .25s; } .tile.ic .name span:last-child { transform: translateY(120%); }
-.tile.ic[aria-pressed=true] .name span { transform: translateY(-120%); } .tile.ic[aria-pressed=true] .name span:last-child { transform: none; transition-delay: .12s; } .tile.light[aria-pressed=true] { color: #fff; }
+#icons { overflow-x: clip; background: #F1EEFC; padding: 130px var(--pad) clamp(110px, 17vh, 180px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 32px 4vw; align-items: center; }
+#icons h2 { font-size: clamp(1.9rem, 3.9vw, 4.4rem); } .icon-copy { display: grid; gap: 20px; }
+.icon-copy, .icon-row { position: relative; z-index: 2; transition: color .5s; } #icons.night :is(.icon-copy, .icon-row) { color: #fff; }
+#icons canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } #icons .party { z-index: 6; }
+.icon-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px clamp(18px, 2.2vw, 42px); }
+.ic { position: relative; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.ic .body { display: block; position: relative; aspect-ratio: 1; will-change: transform; } .ic .blob { position: absolute; inset: -15%; background: #fff; } .ic .blob svg { display: block; }
+.ic .name { display: grid; justify-items: center; overflow: hidden; margin-top: 22px; font-size: clamp(.95rem, 1.2vw, 1.25rem); font-stretch: 90%; line-height: 1.3; } .ic .name span { grid-area: 1 / 1; transition: transform .45s var(--out); } .ic .name span:last-child { transform: translateY(120%); }
+.ic[aria-pressed=true] .name span { transform: translateY(-120%); } .ic[aria-pressed=true] .name span:last-child { transform: none; }
 
 .tile { scale: .82; opacity: 0; transition: border-radius .5s var(--out), transform .5s var(--snap), scale .7s var(--snap) calc(var(--n) * 70ms), opacity .2s calc(var(--n) * 70ms); } .tile.in { scale: 1; opacity: 1; }
 .seam { position: absolute; left: 0; bottom: -1px; width: 100%; height: 240px; z-index: 7; pointer-events: none; }
