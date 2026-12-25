@@ -60,44 +60,44 @@
   "frames": 170
  },
  "i-add": {
-  "kb": 3.8,
-  "gz": 0.7,
-  "frames": 60
+  "kb": 13.7,
+  "gz": 1.2,
+  "frames": 100
  },
  "i-download": {
-  "kb": 2.5,
-  "gz": 0.5,
-  "frames": 60
+  "kb": 10.7,
+  "gz": 1.2,
+  "frames": 100
  },
  "i-eye": {
-  "kb": 4.2,
-  "gz": 0.6,
-  "frames": 60
+  "kb": 11,
+  "gz": 1.3,
+  "frames": 100
  },
  "i-heart": {
-  "kb": 8.1,
-  "gz": 0.9,
-  "frames": 60
+  "kb": 14.5,
+  "gz": 1.6,
+  "frames": 100
  },
  "i-menu": {
-  "kb": 2.6,
-  "gz": 0.5,
-  "frames": 60
+  "kb": 6.3,
+  "gz": 0.9,
+  "frames": 100
  },
  "i-play": {
-  "kb": 3.3,
-  "gz": 0.5,
-  "frames": 60
+  "kb": 10.8,
+  "gz": 1.1,
+  "frames": 100
  },
  "i-save": {
-  "kb": 2,
-  "gz": 0.5,
-  "frames": 60
+  "kb": 9.3,
+  "gz": 1.2,
+  "frames": 100
  },
  "i-toggle": {
-  "kb": 2.2,
-  "gz": 0.5,
-  "frames": 60
+  "kb": 14.4,
+  "gz": 1.7,
+  "frames": 100
  },
  "email-reset": {
   "kb": 84.5,
